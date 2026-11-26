@@ -181,6 +181,15 @@
             </div>
           </div>
 
+          <div id="echo-chunk-practice" class="hidden bg-[var(--background)] border border-[var(--border)] rounded-2xl p-5 space-y-4" aria-hidden="true">
+            <div>
+              <h3 class="text-lg font-bold">语块拆分练习</h3>
+              <p class="text-sm text-[var(--muted-foreground)]">揭晓后按意群逐块听、逐块跟读；每块可单独录音并回听，切换句子时录音会清除。</p>
+            </div>
+            <div id="echo-chunk-list" class="space-y-3"></div>
+            <div id="echo-chunk-status" class="text-xs text-[var(--muted-foreground)] min-h-5" role="status" aria-live="polite"></div>
+          </div>
+
           <!-- Echo Controls & Recorder -->
           <div class="flex flex-wrap items-center gap-3">
             <button onclick="runEchoCycle(1.0)" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-base shadow-sm">
@@ -523,7 +532,12 @@
         beats: ['ə wəz WONdəriŋ', 'ɪf yə MIGHT', 'əv ə SECənd', 'tə WALK mi', 'THROUGH‿ɪt'],
         prosody: `<span data-beat="0" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ə wəz</span> <strong>WON</strong>dəriŋ</span> <span data-beat="1" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ɪf yə</span> <strong>MIGHT</strong></span> <span data-beat="2" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">əv ə</span> <strong>SEC</strong>ənd</span> <span data-beat="3" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">tə</span> <strong>WALK</strong> <span class="opacity-55">mi</span></span> <span data-beat="4" class="echo-beat rounded px-1 transition-colors"><strong>THROUGH‿ɪt</strong>.</span>`,
         trap: '把 I / was / have / a / to 每个词都重读饱满，听起来像审讯机器人。',
-        tip: '全句只有 5 个重音鼓点（WON - MIGHT - SEC - WALK - THROUGH）；have a 连成 /əvə/，through it 用 /w/ 滑音无缝连接。'
+        tip: '全句只有 5 个重音鼓点（WON - MIGHT - SEC - WALK - THROUGH）；have a 连成 /əvə/，through it 用 /w/ 滑音无缝连接。',
+        chunks: [
+          { text: 'I was wondering', note: '礼貌开场：我在想……' },
+          { text: 'if you might have a second', note: '委婉请求对方抽一点时间' },
+          { text: 'to walk me through it.', note: '请求对方带你从头讲一遍' }
+        ]
       },
       {
         scene: '日常突发回应 · Reduction & Linking',
@@ -532,7 +546,12 @@
         beats: ['HONəstli,', 'ɪt NEVər ivən', 'CROSSED mə MIND', "ðət hi'd", 'PULL‿ɪɾ‿OFF'],
         prosody: `<span data-beat="0" class="echo-beat rounded px-1 transition-colors"><strong>HON</strong>əstli,</span> <span data-beat="1" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ɪt</span> <strong>NEV</strong>ər ivən</span> <span data-beat="2" class="echo-beat rounded px-1 transition-colors"><strong>CROSSED</strong> <span class="opacity-55">mə</span> <strong>MIND</strong></span> <span data-beat="3" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ðət hi'd</span></span> <span data-beat="4" class="echo-beat rounded px-1 transition-colors"><strong>PULL‿ɪɾ‿OFF</strong>.</span>`,
         trap: 'crossed 的 ed 发成重重的 /t/ 再停顿；pull it off 断开成三个孤立词。',
-        tip: 'crossed my 中 /t/ 失去爆破（舌尖抵住上齿龈不吐气直接接 /m/）；pull it off 连成 /pʊlɪɾɔf/（美式闪音 Flap T）。'
+        tip: 'crossed my 中 /t/ 失去爆破（舌尖抵住上齿龈不吐气直接接 /m/）；pull it off 连成 /pʊlɪɾɔf/（美式闪音 Flap T）。',
+        chunks: [
+          { text: 'Honestly,', note: '说实话' },
+          { text: 'it never even crossed my mind', note: '我压根儿没想到' },
+          { text: "that he'd pull it off.", note: '他居然真能把这事办成' }
+        ]
       },
       {
         scene: '自然争取思考时间 · Native Filler Rhythm',
@@ -541,7 +560,12 @@
         beats: ['OFF ðə TOP‿əv', 'mə HEAD,', 'aɪd SAY wɪr', 'BEɾər‿OFF', 'PLAYɪŋ ɪt baɪ EAR'],
         prosody: `<span data-beat="0" class="echo-beat rounded px-1 transition-colors"><strong>OFF</strong> <span class="opacity-55">ðə</span> <strong>TOP‿əv</strong></span> <span data-beat="1" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">mə</span> <strong>HEAD</strong>,</span> <span data-beat="2" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">aɪd</span> <strong>SAY</strong> <span class="opacity-55">wɪr</span></span> <span data-beat="3" class="echo-beat rounded px-1 transition-colors"><strong>BEɾər‿OFF</strong></span> <span data-beat="4" class="echo-beat rounded px-1 transition-colors"><strong>PLAY</strong>ɪŋ <span class="opacity-55">ɪt baɪ</span> <strong>EAR</strong>.</span>`,
         trap: 'top of 读成 top of（辅元未连）；better 的 tt 硬读成清辅音 /t/。',
-        tip: 'top of my 滑成 /tɑpəvmə/；playing it 末尾 it 的 /t/ 吞掉（喉塞停顿），直接弹向 ear。'
+        tip: 'top of my 滑成 /tɑpəvmə/；playing it 末尾 it 的 /t/ 吞掉（喉塞停顿），直接弹向 ear。',
+        chunks: [
+          { text: 'Off the top of my head,', note: '凭第一反应、暂时不查资料' },
+          { text: "I'd say", note: '我会说 / 我估计' },
+          { text: "we're better off playing it by ear.", note: '我们见机行事会更合适' }
+        ]
       },
       {
         scene: '温和表达保留意见 · Nuclear Intonation',
@@ -550,7 +574,12 @@
         beats: ['aɪ SEE wɛr yər', 'COMɪŋ frəm,', 'ðoʊ əm NOT', 'ɪnTIREli SOLD', 'ɑn ðə TIMElaɪn'],
         prosody: `<span data-beat="0" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">aɪ</span> <strong>SEE</strong> <span class="opacity-55">wɛr yər</span></span> <span data-beat="1" class="echo-beat rounded px-1 transition-colors"><strong>COM</strong>ɪŋ <span class="opacity-55">frəm</span>,</span> <span data-beat="2" class="echo-beat rounded px-1 transition-colors">ðoʊ <span class="opacity-55">əm</span> <strong>NOT</strong></span> <span data-beat="3" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ɪn</span><strong>TIRE</strong>li <strong>SOLD</strong></span> <span data-beat="4" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ɑn ðə</span> <strong>TIME</strong>laɪn.</span>`,
         trap: 'you are 读成清晰的两拍；语调平直没有“先扬后抑”的礼貌弧度。',
-        tip: 'coming from 语调微扬表示共情接纳；SOLD 是全句情绪核，重读拉长后再平稳落下。'
+        tip: 'coming from 语调微扬表示共情接纳；SOLD 是全句情绪核，重读拉长后再平稳落下。',
+        chunks: [
+          { text: "I see where you're coming from,", note: '我理解你的出发点' },
+          { text: "though I'm not entirely sold", note: '不过我还没有完全被说服' },
+          { text: 'on the timeline.', note: '针对这个时间安排' }
+        ]
       },
       {
         scene: '真实社交寒暄 · High-Speed Contraction',
@@ -559,7 +588,11 @@
         beats: ['WHATCHə bɪn', 'UP tə LATEli?', 'FEELS laɪk', 'ɪts bɪn Adʒəz!'],
         prosody: `<span data-beat="0" class="echo-beat rounded px-1 transition-colors"><strong>WHATCHə</strong> <span class="opacity-55">bɪn</span></span> <span data-beat="1" class="echo-beat rounded px-1 transition-colors"><strong>UP</strong> <span class="opacity-55">tə</span> <strong>LATE</strong>li?</span> <span data-beat="2" class="echo-beat rounded px-1 transition-colors"><strong>FEELS</strong> laɪk</span> <span data-beat="3" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ɪts bɪn</span> <strong>A</strong>dʒəz!</span>`,
         trap: 'What have you 一字一顿读成 3 个满拍词，瞬间暴露教科书痕迹。',
-        tip: '母语自然语流中 What have you been 直接坍缩为 /ˈwʌtʃə bɪn/，been 弱读成短促的 /bɪn/ 而非长音 /biːn/。'
+        tip: '母语自然语流中 What have you been 直接坍缩为 /ˈwʌtʃə bɪn/，been 弱读成短促的 /bɪn/ 而非长音 /biːn/。',
+        chunks: [
+          { text: 'What have you been up to lately?', note: '最近都在忙些什么？' },
+          { text: "Feels like it's been ages!", note: '感觉好久没见了！' }
+        ]
       },
       {
         scene: '复盘痛点 · Phrasal Stress Rule',
@@ -568,7 +601,11 @@
         beats: ['wi ENDəd UP', 'RUNɪŋ OUT‿əv', 'BANDwɪdθ', 'RIGHT bɪfɔr', 'ðə LAUNCH'],
         prosody: `<span data-beat="0" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">wi</span> <strong>END</strong>əd <strong>UP</strong></span> <span data-beat="1" class="echo-beat rounded px-1 transition-colors"><strong>RUN</strong>ɪŋ <strong>OUT‿əv</strong></span> <span data-beat="2" class="echo-beat rounded px-1 transition-colors"><strong>BAND</strong>wɪdθ</span> <span data-beat="3" class="echo-beat rounded px-1 transition-colors"><strong>RIGHT</strong> <span class="opacity-55">bɪfɔr</span></span> <span data-beat="4" class="echo-beat rounded px-1 transition-colors"><span class="opacity-55">ðə</span> <strong>LAUNCH</strong>.</span>`,
         trap: '短语动词重音放错：母语规则是短语动词的“空间副词（UP / OUT）”往往比动词本身吃更重的重音！',
-        tip: 'OUT of 连读为 /aʊɾəv/；right 的 /t/ 失爆停顿蓄力，最后重重砸在 LAUNCH 上。'
+        tip: 'OUT of 连读为 /aʊɾəv/；right 的 /t/ 失爆停顿蓄力，最后重重砸在 LAUNCH 上。',
+        chunks: [
+          { text: 'We ended up running out of bandwidth', note: '最后我们的人手/精力还是不够了' },
+          { text: 'right before the launch.', note: '就在正式上线前' }
+        ]
       }
     ];
 
@@ -983,6 +1020,8 @@
         stressRecorder.cancel();
         stopActivePlayback();
       }
+      const echoView = document.getElementById('view-echo');
+      if (tab !== 'echo' && echoView && !echoView.classList.contains('hidden')) cleanupEchoChunkPractice(true);
       document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
       document.getElementById('view-' + tab).classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -992,6 +1031,7 @@
           : 'tab-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left transition bg-[var(--background)] border border-[var(--border)]';
       });
       if (tab === 'echo') {
+        renderEchoChunks();
         requestAnimationFrame(() => renderProsodyCanvas());
       }
     }
@@ -1196,6 +1236,14 @@
     let isDraggingWave = false;
     let liveMicFrames = [];
     let activeMicSource = null;
+    let echoChunkSession = null;
+    let echoChunkRequest = null;
+    let echoChunkRequestToken = 0;
+    let echoChunkPlaybackToken = 0;
+    let echoChunkPlayer = null;
+    let echoChunkStatus = '';
+    const echoChunkClipUrls = Object.create(null);
+    const echoChunkRecordings = Object.create(null);
 
     function detectFrameF0(samples, sampleRate, offset = 0, len = samples.length) {
       const minLag = Math.max(2, Math.floor(sampleRate / 420));
@@ -2067,13 +2115,289 @@
         : '👁 揭晓文本与音变解剖（建议盲听3遍后再点）';
       document.getElementById('echo-status').textContent = '';
       syncWaveWordsBtn();
+      renderEchoChunks();
       renderProsodyCanvas();
+    }
+    function echoChunkKey(sentenceIndex, chunkIndex) {
+      return `${sentenceIndex}:${chunkIndex}`;
+    }
+    function escapeEchoChunkHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+    }
+    function renderEchoChunks() {
+      const panel = document.getElementById('echo-chunk-practice');
+      const list = document.getElementById('echo-chunk-list');
+      const status = document.getElementById('echo-chunk-status');
+      if (!panel || !list || !status) return;
+      const visible = Boolean(state.blindRevealed);
+      panel.classList.toggle('hidden', !visible);
+      panel.setAttribute('aria-hidden', String(!visible));
+      if (!visible) {
+        list.textContent = '';
+        status.textContent = '';
+        return;
+      }
+      const chunks = ECHO_DATA[state.echoIdx].chunks || [];
+      const waiting = Boolean(echoChunkRequest);
+      list.innerHTML = chunks.map((chunk, index) => {
+        const key = echoChunkKey(state.echoIdx, index);
+        const recording = echoChunkSession && echoChunkSession.key === key && echoChunkSession.recorder.state === 'recording';
+        const saved = Boolean(echoChunkClipUrls[key]);
+        const text = escapeEchoChunkHtml(chunk.text);
+        const note = escapeEchoChunkHtml(chunk.note || '');
+        return `<article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="flex items-start gap-3"><span class="shrink-0 grid place-items-center w-7 h-7 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-bold">${index + 1}</span>
+            <div class="min-w-0"><div class="font-semibold leading-relaxed">${text}</div><div class="mt-1 text-xs text-[var(--muted-foreground)]">${note}</div></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playEchoChunk(${index})" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-sm font-semibold">🔊 听本块</button>
+            <button onclick="toggleEchoChunkRecording(${index})" ${waiting ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-sm font-semibold disabled:opacity-50">${recording ? '⏹ 停止录音' : (saved ? '🎙 重录本块' : '🎙 录本块')}</button>
+            ${saved ? `<button onclick="playEchoChunkRecording(${index})" class="px-3 py-1.5 rounded-lg border border-[var(--primary)] text-[var(--primary)] text-sm font-semibold">▶ 回听我的录音</button>` : ''}
+          </div>
+        </article>`;
+      }).join('');
+      status.textContent = echoChunkStatus;
+    }
+    function clearEchoChunkRecordings() {
+      Object.keys(echoChunkClipUrls).forEach(key => {
+        try { URL.revokeObjectURL(echoChunkClipUrls[key]); } catch (e) {}
+        delete echoChunkClipUrls[key];
+        delete echoChunkRecordings[key];
+      });
+    }
+    function stopEchoChunkClipPlayback() {
+      if (!echoChunkPlayer) return;
+      try { echoChunkPlayer.pause(); echoChunkPlayer.currentTime = 0; } catch (e) {}
+      echoChunkPlayer = null;
+    }
+    function cleanupEchoChunkPractice(clearRecordings = true) {
+      echoChunkRequestToken += 1;
+      echoChunkRequest = null;
+      echoChunkPlaybackToken += 1;
+      stopEchoChunkClipPlayback();
+      stopActivePlayback();
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      if (echoChunkSession) {
+        const session = echoChunkSession;
+        session.discard = true;
+        echoChunkSession = null;
+        try { if (session.recorder.state !== 'inactive') session.recorder.stop(); } catch (e) {}
+        session.stream.getTracks().forEach(track => track.stop());
+      }
+      if (clearRecordings) clearEchoChunkRecordings();
+      echoChunkStatus = '';
+      renderEchoChunks();
+    }
+    function getEchoChunkAudioRange(text, profile) {
+      if (!profile || !Array.isArray(profile.words) || !profile.words.length || !(profile.tEnd > profile.tStart)) return null;
+      const chunkWords = String(text).match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g);
+      if (!chunkWords || !chunkWords.length) return null;
+      const normalize = word => String(word).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9']/g, '');
+      const target = chunkWords.map(normalize);
+      const source = profile.words.map(word => normalize(word.w));
+      let first = -1;
+      for (let i = 0; i <= source.length - target.length; i++) {
+        if (target.every((word, offset) => source[i + offset] === word)) { first = i; break; }
+      }
+      if (first < 0) return null;
+      const span = profile.tEnd - profile.tStart;
+      const startWord = profile.words[first];
+      const endWord = profile.words[first + target.length - 1];
+      const duration = Number(profile.duration) || profile.tEnd;
+      const start = Math.max(0, profile.tStart + Number(startWord.s) * span - 0.025);
+      const end = Math.min(duration, profile.tStart + Number(endWord.e) * span + 0.04);
+      return end > start ? { start, end } : null;
+    }
+    function playEmbeddedEchoChunk(b64, range, index, token) {
+      if (!b64 || !range) return false;
+      stopActivePlayback();
+      stopEchoChunkClipPlayback();
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      const player = new Audio();
+      echoChunkPlayer = player;
+      player.preload = 'auto';
+      player.playbackRate = 1.0;
+      player.preservesPitch = true;
+      player.mozPreservesPitch = true;
+      player.webkitPreservesPitch = true;
+      const release = () => {
+        player.onloadedmetadata = null;
+        player.ontimeupdate = null;
+        player.onended = null;
+        player.onerror = null;
+        if (echoChunkPlayer === player) echoChunkPlayer = null;
+      };
+      const finish = () => {
+        if (token !== echoChunkPlaybackToken) return;
+        release();
+        try { player.pause(); } catch (e) {}
+        echoChunkStatus = `第 ${index + 1} 块播放完成，可以录音跟读。`;
+        renderEchoChunks();
+      };
+      const fallback = () => {
+        if (token !== echoChunkPlaybackToken) return;
+        release();
+        try { player.pause(); } catch (e) {}
+        const chunk = ECHO_DATA[state.echoIdx].chunks[index];
+        speakText(chunk.text, 1.0, () => {
+          if (token !== echoChunkPlaybackToken) return;
+          echoChunkStatus = `第 ${index + 1} 块播放完成，可以录音跟读。`;
+          renderEchoChunks();
+        });
+      };
+      player.onloadedmetadata = () => {
+        if (token !== echoChunkPlaybackToken) return;
+        const duration = Number(player.duration);
+        if (!Number.isFinite(duration) || duration <= 0.08) { fallback(); return; }
+        const end = Math.min(range.end, duration - 0.015);
+        const start = Math.max(0, Math.min(range.start, end - 0.08));
+        if (end <= start) { fallback(); return; }
+        player.ontimeupdate = () => {
+          if (token === echoChunkPlaybackToken && player.currentTime >= end - 0.015) finish();
+        };
+        player.onended = finish;
+        player.currentTime = start;
+        player.play().catch(fallback);
+      };
+      player.onerror = fallback;
+      player.src = 'data:audio/mpeg;base64,' + b64;
+      player.load();
+      return true;
+    }
+    function playEchoChunk(index) {
+      if (!state.blindRevealed) return;
+      const item = ECHO_DATA[state.echoIdx];
+      const chunk = item.chunks[index];
+      if (!chunk) return;
+      const token = ++echoChunkPlaybackToken;
+      stopEchoChunkClipPlayback();
+      echoChunkStatus = `正在播放第 ${index + 1} 块…`;
+      renderEchoChunks();
+      const cleanRaw = String(item.raw).replace(/\s*\/\s*/g, '. ').trim();
+      const curVoice = state.voice || 'female';
+      const voiceMap = (window.__EMBEDDED_VOICES && window.__EMBEDDED_VOICES[curVoice]) || window.__EMBEDDED_AUDIO || {};
+      const range = getEchoChunkAudioRange(chunk.text, ECHO_PROFILES[cleanRaw]);
+      if (voiceMap[cleanRaw] && playEmbeddedEchoChunk(voiceMap[cleanRaw], range, index, token)) return;
+      speakText(chunk.text, 1.0, () => {
+        if (token !== echoChunkPlaybackToken) return;
+        echoChunkStatus = `第 ${index + 1} 块播放完成，可以录音跟读。`;
+        renderEchoChunks();
+      });
+    }
+    function playEchoChunkRecording(index) {
+      if (!state.blindRevealed) return;
+      const key = echoChunkKey(state.echoIdx, index);
+      const url = echoChunkClipUrls[key];
+      if (!url) return;
+      const token = ++echoChunkPlaybackToken;
+      stopActivePlayback();
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      stopEchoChunkClipPlayback();
+      echoChunkPlayer = new Audio(url);
+      echoChunkStatus = `正在回听第 ${index + 1} 块录音…`;
+      echoChunkPlayer.onended = () => {
+        if (token !== echoChunkPlaybackToken) return;
+        echoChunkStatus = `第 ${index + 1} 块回听完成。`;
+        renderEchoChunks();
+      };
+      echoChunkPlayer.play().catch(() => {
+        if (token !== echoChunkPlaybackToken) return;
+        echoChunkStatus = '无法播放这段录音，请重新录制后再试。';
+        renderEchoChunks();
+      });
+      renderEchoChunks();
+    }
+    async function toggleEchoChunkRecording(index) {
+      if (!state.blindRevealed) return;
+      if (echoChunkSession) {
+        const session = echoChunkSession;
+        if (session.key === echoChunkKey(state.echoIdx, index) && session.recorder.state === 'recording') {
+          echoChunkStatus = `正在保存第 ${index + 1} 块录音…`;
+          try { session.recorder.stop(); } catch (e) {}
+          renderEchoChunks();
+        } else {
+          echoChunkStatus = '请先停止当前语块录音，再录制其他语块。';
+          renderEchoChunks();
+        }
+        return;
+      }
+      if (echoChunkRequest) return;
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        echoChunkStatus = '请先停止整句录音，再开始语块录音。';
+        renderEchoChunks();
+        return;
+      }
+      const sentenceIndex = state.echoIdx;
+      const key = echoChunkKey(sentenceIndex, index);
+      const token = ++echoChunkRequestToken;
+      echoChunkRequest = { key, token };
+      echoChunkStatus = `正在请求麦克风以录制第 ${index + 1} 块…`;
+      renderEchoChunks();
+      echoChunkPlaybackToken += 1;
+      stopActivePlayback();
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      stopEchoChunkClipPlayback();
+      const ctx = ensureLiveAudioCtx();
+      let stream = null;
+      let session = null;
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('UnsupportedContext');
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (token !== echoChunkRequestToken || sentenceIndex !== state.echoIdx || !state.blindRevealed) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        if (ctx && ctx.state === 'suspended') await ctx.resume();
+        const recorder = new MediaRecorder(stream);
+        session = { key, recorder, stream, parts: [], discard: false };
+        echoChunkRequest = null;
+        echoChunkSession = session;
+        recorder.ondataavailable = event => { if (event.data && event.data.size > 0) session.parts.push(event.data); };
+        recorder.onerror = () => {
+          session.discard = true;
+          echoChunkSession = null;
+          stream.getTracks().forEach(track => track.stop());
+          echoChunkStatus = '录音发生错误，请检查麦克风权限后重试。';
+          renderEchoChunks();
+        };
+        recorder.onstop = () => {
+          stream.getTracks().forEach(track => track.stop());
+          if (echoChunkSession === session) echoChunkSession = null;
+          if (session.discard || sentenceIndex !== state.echoIdx || !state.blindRevealed) return;
+          const blob = new Blob(session.parts, { type: recorder.mimeType || 'audio/webm' });
+          if (!blob.size) {
+            echoChunkStatus = '没有收到录音数据，请再录一次。';
+            renderEchoChunks();
+            return;
+          }
+          if (echoChunkClipUrls[key]) URL.revokeObjectURL(echoChunkClipUrls[key]);
+          echoChunkRecordings[key] = blob;
+          echoChunkClipUrls[key] = URL.createObjectURL(blob);
+          echoChunkStatus = `第 ${index + 1} 块录音已保存，可回听或重录。`;
+          renderEchoChunks();
+        };
+        recorder.start();
+        echoChunkStatus = `正在录制第 ${index + 1} 块；读完后点击“停止录音”。`;
+        renderEchoChunks();
+      } catch (error) {
+        if (session && echoChunkSession === session) echoChunkSession = null;
+        if (session) session.discard = true;
+        if (stream) stream.getTracks().forEach(track => track.stop());
+        if (token !== echoChunkRequestToken) return;
+        echoChunkRequest = null;
+        echoChunkStatus = error && error.name === 'NotAllowedError'
+          ? '麦克风权限未开启，请允许浏览器使用麦克风后重试。'
+          : '无法启动语块录音；请在支持麦克风的安全页面中重试。';
+        renderEchoChunks();
+      }
     }
     function toggleBlindReveal() {
       state.blindRevealed = !state.blindRevealed;
+      if (!state.blindRevealed) cleanupEchoChunkPractice(true);
       renderEcho();
     }
     function resetSentenceRecording() {
+      cleanupEchoChunkPractice(true);
       stopActivePlayback();
       userProfile = null;
       userAudioBuffer = null;
