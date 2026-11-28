@@ -2792,25 +2792,25 @@
       const item = ECHO_DATA[state.echoIdx];
       const cleanRaw = String(item.raw).replace(/\s*\/\s*/g, '. ').trim();
       const status = document.getElementById('echo-status');
-      status.textContent = '🔁 AB对比中：[A] 正在播放母语者原声（观察蓝色游标与音高弧线）...';
-      speakText(
-        item.raw,
-        1.0,
-        () => {
-          highlightProsodyBeat(-1);
-          status.textContent = '🔁 AB对比中：[B] 正在播放你的发音（观察橙色游标与连读不断流差距）...';
-          echoCycleTimer = setTimeout(() => {
-            playUserRecording(() => {
+      status.textContent = '🔁 AB对比中：[A] 正在播放你的发音（观察橙色游标与连读不断流差距）...';
+      playUserRecording(() => {
+        highlightProsodyBeat(-1);
+        status.textContent = '🔁 AB对比中：[B] 正在播放母语者原声（观察蓝色游标与音高弧线）...';
+        echoCycleTimer = setTimeout(() => {
+          speakText(
+            item.raw,
+            1.0,
+            () => {
               status.textContent = '✅ AB连播对比完成！对照下方蓝/橙双轨曲线，看看哪处词间断开了或重音音高没扬起来？';
-            });
-          }, 350);
-        },
-        (curSec, totalDur) => {
-          const prof = ECHO_PROFILES[cleanRaw];
-          const prog = mapTimeToProfileProgress(curSec, totalDur, prof);
-          renderProsodyCanvas({ mode: 'native', progress: prog });
-        }
-      );
+            },
+            (curSec, totalDur) => {
+              const prof = ECHO_PROFILES[cleanRaw];
+              const prog = mapTimeToProfileProgress(curSec, totalDur, prof);
+              renderProsodyCanvas({ mode: 'native', progress: prog });
+            }
+          );
+        }, 350);
+      });
     }
 
     function calcSegmentGain(audioBuf, startSec, endSec, targetRms, minGain, maxGain) {
