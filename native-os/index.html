@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NativeOS · 英语母语重装系统</title>
   <script src="./tailwindcss.min.js"></script>
+  <script defer src="./huey-plan.js"></script>
   <style>
     :root {
       --background: hsl(210, 28%, 97%);
@@ -74,7 +75,7 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mt-5 pt-4 border-t border-[var(--border)]" id="main-nav">
+      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 mt-5 pt-4 border-t border-[var(--border)]" id="main-nav">
         <button onclick="switchTab('roadmap')" data-tab="roadmap" class="tab-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left transition border border-transparent">
           0. 心法总览
         </button>
@@ -92,6 +93,9 @@
         </button>
         <button onclick="switchTab('gap')" data-tab="gap" class="tab-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left transition border border-transparent">
           4. 找茬复述与语用
+        </button>
+        <button onclick="switchTab('huey')" data-tab="huey" class="tab-btn px-3 py-2.5 rounded-xl text-sm font-semibold text-left transition border border-transparent">
+          Huey 美音训练计划
         </button>
       </nav>
     </header>
@@ -136,6 +140,122 @@
               </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- HUEY AMERICAN ENGLISH TRAINING PLAN -->
+      <section id="view-huey" class="tab-view hidden space-y-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">独立训练路线 · 按指标过关，不按日历赶进度</p>
+              <h2 class="text-2xl font-bold mt-1">Huey 的美音口语训练计划</h2>
+              <p class="text-sm text-[var(--muted-foreground)] mt-2 max-w-3xl">从 B1 日常交流起步，分开追踪表达能力与发音可懂度，让跟读练习逐步迁移到即兴表达。</p>
+            </div>
+            <button type="button" onclick="switchTab('echo')" class="shrink-0 px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">进入回声舱录音对比</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <h3 class="font-bold">表达</h3><p class="text-sm text-[var(--muted-foreground)] mt-1">即兴讲清主张、理由、例子和例外；被追问时能接住。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <h3 class="font-bold">可懂度</h3><p class="text-sm text-[var(--muted-foreground)] mt-1">听者一次听懂预先记录的要点，不需要反复重说。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <h3 class="font-bold">美式语流</h3><p class="text-sm text-[var(--muted-foreground)] mt-1">练习重音、弱读、节奏和语调，并观察它们是否出现在新句和即兴表达里。</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">两条线分别记录、分别过关：跟读像不等于会说；表达达到高阶也不自动代表口音目标完成。完全无口音或被当成美国人不设为门槛。</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div><h3 class="text-lg font-bold">四阶段路线</h3><p class="text-sm text-[var(--muted-foreground)]">点选阶段查看重点与过关指标。周期是参考，达标看表现。</p></div>
+          <div id="huey-stage-tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-2" role="tablist" aria-label="美音训练阶段"></div>
+          <div id="huey-stage-content" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div><h3 class="text-lg font-bold">每周训练课表 · 4 小时 35 分钟</h3><p class="text-sm text-[var(--muted-foreground)]">按计划逐项打卡；完成情况只保存在当前浏览器。</p></div>
+            <div class="flex items-center gap-3"><span id="huey-week-count" class="text-sm font-semibold text-[var(--primary)]" aria-live="polite"></span><button type="button" onclick="resetHueyWeek()" class="text-xs text-[var(--muted-foreground)] underline">重置本周记录</button></div>
+          </div>
+          <div id="huey-week-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <h4 class="font-bold text-sm">塞进上班族的一天</h4>
+            <ul class="text-sm text-[var(--muted-foreground)] mt-2 space-y-1.5">
+              <li>平日第一段放在午饭后，第二段放在下班到家后；有整块时间也可以一次做完。</li>
+              <li>午休不能开口时，先做 10 分钟辨听，晚上补 30 分钟开口。</li>
+              <li><strong class="text-[var(--foreground)]">特别忙的 30 分钟保底：</strong>10 分钟听辨 + 15 分钟即兴和重说 + 5 分钟回听。缺的量不要全堆到周末。</li>
+              <li>周四约不到真人时，语音工具可以随机出追问作练习，但不能代替真人对可懂度的反馈；真人搭档可按资源安排约课。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">周一带稿样本 · 15–25 秒</p>
+            <h3 class="text-lg font-bold mt-1">Please Call Stella · 真人美国英语 · 21 秒</h3>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1">Speech Accent Archive Speaker 10：档案标注说话人出生于 Davenport, Iowa，母语为英语。先听整段，标记意群和重音，再用下方按钮进入原有回声舱录音与 AB 对比。</p>
+          </div>
+          <audio controls preload="none" class="w-full" src="./please-call-stella-speaker-10.mp3">浏览器不支持内嵌音频播放，请打开 <a href="https://accent.gmu.edu/audio/english10.mp3">官方 MP3</a>。</audio>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openHueyStellaPractice()" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">进入回声舱：录音后先播我的，再播原声</button>
+            <a class="text-sm font-semibold text-[var(--primary)] underline" href="https://accent.gmu.edu/samples/english10/" target="_blank" rel="noopener noreferrer">打开官方样本页</a>
+          </div>
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm">展开 21 秒逐字稿</summary>
+            <p lang="en" class="mt-2 text-sm leading-relaxed">Please call Stella. Ask her to bring these things with her from the store: Six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.</p>
+          </details>
+          <p class="text-xs text-[var(--muted-foreground)]">来源署名：Speaker 10（匿名录音者），Speech Accent Archive / George Mason University。档案标注 CC BY-NC-SA 4.0；本站保留来源与许可链接。档案主页提示正在翻新，若未来样本不可用，请以官方页为准。</p>
+          <a class="text-xs text-[var(--primary)] underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0 许可说明</a>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div><h3 class="text-lg font-bold">第一周 · 照着做</h3><p class="text-sm text-[var(--muted-foreground)]">重点是建立基线，不是七天内听起来像母语者。</p></div>
+          <div id="huey-first-week" class="space-y-2"></div>
+          <p class="text-sm p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>第一周完成线：</strong>至少练 5 天；保留周一、周五两段即兴录音；记录一个短句分数和一个明确的下周目标。周一原始录音保存、不覆盖。</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div><h3 class="text-lg font-bold">发音块 · 按阶段推进</h3><p class="text-sm text-[var(--muted-foreground)]">节奏从第一周就练，每周固定留 5–10 分钟；一开始只抓一个最挡理解的发音点和一个节奏点。</p></div>
+          <div id="huey-pronunciation-list" class="space-y-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-3">
+            <h3 class="text-lg font-bold">方法 ↔ 练习目标</h3><div id="huey-methods" class="space-y-2"></div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-3">
+            <h3 class="text-lg font-bold">资源与工具</h3><p class="text-sm text-[var(--muted-foreground)]">按原计划整理用途与阶段，不在页面列价格。</p><div id="huey-resources" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div><h3 class="text-lg font-bold">验收量表</h3><p class="text-sm text-[var(--muted-foreground)]">每阶段换题，并隔一周测两次；每 4 周留一组同类难度的新题录音，不反复背同一道题。</p></div>
+          <div id="huey-rubric" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          <p class="text-sm p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>重要：</strong>AI 发音分数到中高级会饱和；阶段二以后必须加入真人评分。AI 转写用于观察机器能否听懂，不等于地道程度。</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div><h3 class="text-lg font-bold">周复盘 · 只记三组数据</h3><p class="text-sm text-[var(--muted-foreground)]">内容保存在本地浏览器，不会上传。</p></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <label class="text-sm font-semibold">实际练习天数 / 开口分钟数<textarea id="huey-review-time" rows="3" placeholder="例如：练了 5 天，开口 90 分钟" class="mt-1 block w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-normal"></textarea></label>
+            <label class="text-sm font-semibold">新短句目标命中 / 即兴出现<textarea id="huey-review-transfer" rows="3" placeholder="例如：短句 7/10；即兴 2/5，或“没测到”" class="mt-1 block w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-normal"></textarea></label>
+            <label class="text-sm font-semibold">听者复述的要点 / 最难懂的一句<textarea id="huey-review-listener" rows="3" placeholder="没找到听者时写“未测”，不要用熟悉感代替" class="mt-1 block w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-normal"></textarea></label>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]"><h4 class="font-bold text-sm">下周怎么决策</h4><p class="text-sm text-[var(--muted-foreground)] mt-1">短句做不稳：继续同一项目标。短句稳但即兴掉回去：少做跟读，多做换题和追问。短句与即兴都稳：换下一个目标。没找到听者：记“未测”。</p></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-3">
+          <h3 class="text-lg font-bold">计划里的几个提醒</h3>
+          <ul class="text-sm text-[var(--muted-foreground)] space-y-1.5">
+            <li>不要试图一次纠正十个问题；第一周只抓一个发音点和一个节奏点。</li>
+            <li>不要用背熟的稿子测试进步；每 4 周换新题。</li>
+            <li>不要只看 App 分数；阶段二开始安排真人听者反馈。</li>
+            <li>不要把“被当成美国人”当目标；分别记录可懂度与口音自然度。</li>
+            <li>跟读时像，不等于已迁移到自由表达；要用没练过的新句和即兴录音检查。</li>
+          </ul>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">素材说明：</strong>周一已加入 Speech Accent Archive 的 21 秒真人带稿样本，并可在原回声舱里做“我的录音→原声”AB 与同步叠播。后续发音主题列出真人示范、官方教材或平台入口；除明确标注原句的项目外，这些示范不等于计划练习句的逐字原声，片段时间只在已核对时标出。</div>
         </div>
       </section>
 
@@ -209,7 +329,7 @@
               🔊 回放我的发音
             </button>
             <button onclick="playABCompare()" id="btn-ab-compare" class="hidden px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm">
-              🔁 AB连播对比（原声→我的）
+              🔁 AB连播对比（我的录音→原声）
             </button>
             <button onclick="playSimultaneousCompare()" id="btn-sync-compare" class="hidden px-3.5 py-2.5 rounded-xl bg-[#ea580c] text-white font-semibold text-sm shadow-sm">
               🎧 原声+录音同时播放
@@ -606,6 +726,18 @@
           { text: 'We ended up running out of bandwidth', note: '最后我们的人手/精力还是不够了' },
           { text: 'right before the launch.', note: '就在正式上线前' }
         ]
+      },
+      {
+        scene: '固定朗读 · Speech Accent Archive Speaker 10 · 真人美国英语',
+        raw: 'Please call Stella. Ask her to bring these things with her from the store: Six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.',
+        zh: 'Please Call Stella 固定朗读段。真实录音来自 Speech Accent Archive；先按原说话人的语流听，再标意群与重音，不要求逐字模仿成某一种口音。',
+        beats: ['PLEASE call STELLA', 'ASK her to BRING these THINGS', 'from the STORE', 'SIX spoons of fresh snow PEAS', 'FIVE thick slabs of blue CHEESE', 'and MAYbe a SNACK for her brother BOB', 'we ALSO need a small PLASTIC SNAKE', 'and a BIG toy FROG for the KIDS', 'she can SCOOP these THINGS into three RED BAGS', 'we will go MEET her WEDNESday at the TRAIN station'],
+        prosody: `<span data-beat="0" class="echo-beat rounded px-1 transition-colors"><strong>PLEASE</strong> call <strong>STELLA</strong>.</span> <span data-beat="1" class="echo-beat rounded px-1 transition-colors"><strong>ASK</strong> her to <strong>BRING</strong> these <strong>THINGS</strong></span> <span data-beat="2" class="echo-beat rounded px-1 transition-colors">with her from the <strong>STORE</strong>:</span> <span data-beat="3" class="echo-beat rounded px-1 transition-colors"><strong>SIX</strong> spoons of fresh snow <strong>PEAS</strong>,</span> <span data-beat="4" class="echo-beat rounded px-1 transition-colors"><strong>FIVE</strong> thick slabs of blue <strong>CHEESE</strong>,</span> <span data-beat="5" class="echo-beat rounded px-1 transition-colors">and <strong>MAY</strong>be a <strong>SNACK</strong> for her brother <strong>BOB</strong>.</span> <span data-beat="6" class="echo-beat rounded px-1 transition-colors">We <strong>AL</strong>so need a small <strong>PLAS</strong>tic <strong>SNAKE</strong></span> <span data-beat="7" class="echo-beat rounded px-1 transition-colors">and a <strong>BIG</strong> toy <strong>FROG</strong> for the <strong>KIDS</strong>.</span> <span data-beat="8" class="echo-beat rounded px-1 transition-colors">She can <strong>SCOOP</strong> these <strong>THINGS</strong> into three red <strong>BAGS</strong>,</span> <span data-beat="9" class="echo-beat rounded px-1 transition-colors">and we will go <strong>MEET</strong> her <strong>WEDNES</strong>day at the <strong>TRAIN</strong> station.</span>`,
+        trap: '不要把每个词读成相同重音，也不要为了逐字对齐把连贯意群拆碎；先听原声里停顿、突出词和弱读词的相对关系。',
+        tip: '这是一段 21 秒原始真人朗读。蓝线和播放声均来自档案 MP3；录完后 AB 按钮仍按网站现有顺序先播你的录音，再播原声。',
+        chunks: [],
+        audioUrl: './please-call-stella-speaker-10.mp3',
+        audioSource: 'Speech Accent Archive / George Mason University · Speaker 10'
       }
     ];
 
@@ -1462,6 +1594,27 @@
     async function ensureNativeProfile(rawText) {
       const clean = String(rawText).replace(/\s*\/\s*/g, '. ').trim();
       if (ECHO_PROFILES[clean]) return ECHO_PROFILES[clean];
+      const liveSample = ECHO_DATA.find(item => String(item.raw).replace(/\s*\/\s*/g, '. ').trim() === clean && item.audioUrl);
+      if (liveSample) {
+        try {
+          const cacheKey = 'sample::' + liveSample.audioUrl;
+          let audioBuf = decodedAudioCache[cacheKey];
+          if (!audioBuf) {
+            const response = await fetch(liveSample.audioUrl);
+            if (!response.ok) return null;
+            const bytes = await response.arrayBuffer();
+            const ctx = ensureLiveAudioCtx();
+            if (!ctx) return null;
+            audioBuf = await ctx.decodeAudioData(bytes.slice(0));
+            decodedAudioCache[cacheKey] = audioBuf;
+          }
+          const prof = analyzePCMBuffer(audioBuf, 96);
+          if (prof) ECHO_PROFILES[clean] = prof;
+          return prof;
+        } catch (e) {
+          return null;
+        }
+      }
       const curVoice = state.voice || 'female';
       const voiceMap = (window.__EMBEDDED_VOICES && window.__EMBEDDED_VOICES[curVoice]) || window.__EMBEDDED_AUDIO || {};
       const b64 = voiceMap[clean];
@@ -2118,6 +2271,15 @@
       renderEchoChunks();
       renderProsodyCanvas();
     }
+    function openHueyStellaPractice() {
+      const idx = ECHO_DATA.findIndex(item => item.audioUrl === './please-call-stella-speaker-10.mp3');
+      if (idx < 0) return;
+      stopActivePlayback();
+      state.echoIdx = idx;
+      state.blindRevealed = true;
+      renderEcho();
+      switchTab('echo');
+    }
     function echoChunkKey(sentenceIndex, chunkIndex) {
       return `${sentenceIndex}:${chunkIndex}`;
     }
@@ -2438,10 +2600,7 @@
       const cleanRaw = String(item.raw).replace(/\s*\/\s*/g, '. ').trim();
       const status = document.getElementById('echo-status');
       status.textContent = '👂 第1步：竖起耳朵盲听母语重音与弱读滑音（观察下方音高起伏与连读能量流）...';
-      speakText(
-        item.raw,
-        rate,
-        () => {
+      const onNativeDone = () => {
           renderProsodyCanvas({ mode: 'native', progress: 1 });
           highlightProsodyBeat(-1);
           status.textContent = '🧠 第2步：停顿 1 秒——让刚才的音高旋律在脑海里原样回响...';
@@ -2450,13 +2609,15 @@
             status.textContent = '🗣 第3步：现在开口！像回声一样复刻它的音高起伏与连读（点击「🎙 开始跟读录音对比」实时叠加你的曲线）';
             addXP(1);
           }, 1100);
-        },
-        (curSec, totalDur) => {
+      };
+      const onNativeProgress = (curSec, totalDur) => {
           const prof = ECHO_PROFILES[cleanRaw];
           const prog = mapTimeToProfileProgress(curSec, totalDur, prof);
           renderProsodyCanvas({ mode: 'native', progress: prog });
-        }
-      );
+      };
+      if (!item.audioUrl || !playOriginalSample(item, onNativeDone, onNativeProgress)) {
+        speakText(item.raw, rate, onNativeDone, onNativeProgress);
+      }
     }
 
     // Apply clean fallback theme tokens ONLY when opened standalone in local Chrome/Edge outside host iframe
@@ -2787,6 +2948,33 @@
       }).catch(() => { if (onDone) onDone(); });
     }
 
+    function playOriginalSample(item, onDone = null, onProgress = null) {
+      if (!item || !item.audioUrl) return false;
+      stopActivePlayback();
+      const player = document.getElementById('tts-audio');
+      if (!player) return false;
+      player.src = item.audioUrl;
+      player.playbackRate = 1;
+      try { player.currentTime = 0; } catch (e) {}
+      const track = () => {
+        if (player.paused || player.ended) return;
+        const duration = Number.isFinite(player.duration) ? player.duration : (ECHO_PROFILES[String(item.raw).replace(/\s*\/\s*/g, '. ').trim()] || {}).duration || 21;
+        if (onProgress) onProgress(player.currentTime, duration);
+        playbackRaf = requestAnimationFrame(track);
+      };
+      player.onended = () => {
+        if (playbackRaf) { cancelAnimationFrame(playbackRaf); playbackRaf = null; }
+        player.onended = null;
+        if (onDone) onDone();
+      };
+      player.play().then(() => { playbackRaf = requestAnimationFrame(track); }).catch(() => {
+        player.onended = null;
+        const status = document.getElementById('echo-status');
+        if (status) status.textContent = '原声未能播放；请确认本地样本文件可访问，或先用周一试听卡检查音频。';
+      });
+      return true;
+    }
+
     function playABCompare() {
       if (!audioUrl && !userAudioBuffer) return;
       const item = ECHO_DATA[state.echoIdx];
@@ -2797,18 +2985,17 @@
         highlightProsodyBeat(-1);
         status.textContent = '🔁 AB对比中：[B] 正在播放母语者原声（观察蓝色游标与音高弧线）...';
         echoCycleTimer = setTimeout(() => {
-          speakText(
-            item.raw,
-            1.0,
-            () => {
-              status.textContent = '✅ AB连播对比完成！对照下方蓝/橙双轨曲线，看看哪处词间断开了或重音音高没扬起来？';
-            },
-            (curSec, totalDur) => {
-              const prof = ECHO_PROFILES[cleanRaw];
-              const prog = mapTimeToProfileProgress(curSec, totalDur, prof);
-              renderProsodyCanvas({ mode: 'native', progress: prog });
-            }
-          );
+          const onOriginalDone = () => {
+            status.textContent = '✅ AB连播对比完成！对照下方蓝/橙双轨曲线，看看哪处词间断开了或重音音高没扬起来？';
+          };
+          const onOriginalProgress = (curSec, totalDur) => {
+            const prof = ECHO_PROFILES[cleanRaw];
+            const prog = mapTimeToProfileProgress(curSec, totalDur, prof);
+            renderProsodyCanvas({ mode: 'native', progress: prog });
+          };
+          if (!item.audioUrl || !playOriginalSample(item, onOriginalDone, onOriginalProgress)) {
+            speakText(item.raw, 1.0, onOriginalDone, onOriginalProgress);
+          }
         }, 350);
       });
     }
@@ -2854,15 +3041,22 @@
       if (ctx && userAudioBuffer) {
         try {
           if (ctx.state === 'suspended') await ctx.resume();
-          let nativeBuf = decodedAudioCache[cacheKey];
-          if (!nativeBuf) {
+          const nativeCacheKey = item.audioUrl ? 'sample::' + item.audioUrl : cacheKey;
+          let nativeBuf = decodedAudioCache[nativeCacheKey];
+          if (!nativeBuf && item.audioUrl) {
+            const response = await fetch(item.audioUrl);
+            if (response.ok) {
+              nativeBuf = await ctx.decodeAudioData((await response.arrayBuffer()).slice(0));
+              decodedAudioCache[nativeCacheKey] = nativeBuf;
+            }
+          } else if (!nativeBuf) {
             const b64 = voiceMap[cleanRaw];
             if (b64) {
               const bin = atob(b64);
               const bytes = new Uint8Array(bin.length);
               for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
               nativeBuf = await ctx.decodeAudioData(bytes.buffer.slice(0));
-              decodedAudioCache[cacheKey] = nativeBuf;
+              decodedAudioCache[nativeCacheKey] = nativeBuf;
             }
           }
           if (nativeBuf) {
@@ -2948,6 +3142,7 @@
 
       // Fallback HTML5 dual audio playback
       const b64 = voiceMap[cleanRaw];
+      const hasNativeAudio = !!(item.audioUrl || b64);
       const player = document.getElementById('tts-audio');
       const u = new Audio(audioUrl);
       activeUserAudio = u;
@@ -2956,15 +3151,15 @@
       const usrStart = Math.max(0, usrTarget);
       const usrEndLimit = userProfile ? Math.max(usrStart + 0.2, userProfile.tEnd + 0.10) : Infinity;
       const natStart = natProf ? Math.max(0, natProf.tStart - 0.03) : 0;
-      if (b64 && player) {
-        player.src = 'data:audio/mpeg;base64,' + b64;
+      if (hasNativeAudio && player) {
+        player.src = item.audioUrl || ('data:audio/mpeg;base64,' + b64);
         player.playbackRate = 1.0;
         try { player.currentTime = natStart; } catch (e) {}
       }
       u.onloadedmetadata = () => {
         if (usrStart > 0) { try { u.currentTime = usrStart; } catch (e) {} }
       };
-      let doneA = !b64, doneB = false;
+      let doneA = !hasNativeAudio, doneB = false;
       const finishBoth = () => {
         if (doneA && doneB) {
           if (playbackRaf) { cancelAnimationFrame(playbackRaf); playbackRaf = null; }
@@ -2974,7 +3169,7 @@
           status.textContent = '✅ 原声+录音同步叠播完成！';
         }
       };
-      if (player && b64) player.onended = () => { doneA = true; finishBoth(); };
+      if (player && hasNativeAudio) player.onended = () => { doneA = true; finishBoth(); };
       u.onended = () => { doneB = true; finishBoth(); };
       const startUserHtml = () => u.play().then(() => {
         if (usrStart > 0 && u.currentTime < usrStart * 0.5) { try { u.currentTime = usrStart; } catch (e) {} }
@@ -2994,7 +3189,7 @@
         renderProsodyCanvas({ mode: 'sync', nativeProgress: nProg, userProgress: uProg });
         playbackRaf = requestAnimationFrame(trackHtmlSync);
       };
-      if (b64 && player) player.play().catch(() => { doneA = true; finishBoth(); });
+      if (hasNativeAudio && player) player.play().catch(() => { doneA = true; finishBoth(); });
       if (usrDelayMs > 0) {
         echoCycleTimer = setTimeout(startUserHtml, usrDelayMs);
       } else {
